@@ -318,6 +318,15 @@ h1 .blue{color:var(--blue)}
 .pkg.blue .btn-pkg:hover{box-shadow:inset 1px 1px 1px rgba(255,255,255,0.1),0 0 28px rgba(59,158,255,0.22),0 6px 24px rgba(0,0,0,0.4)}
 .btn-pkg:active{transform:translateY(1px);filter:brightness(0.88)}
 
+.price-free{display:inline-flex;align-items:center;padding:8px 18px;border-radius:100px;font-size:0.74rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-mid);background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14)}
+.pkg.gray:hover{box-shadow:0 0 0 1px rgba(255,255,255,0.16),inset 0 1px 0 rgba(255,255,255,0.14),inset 0 -1px 0 rgba(255,255,255,0.05),0 20px 60px rgba(0,0,0,0.6),0 0 40px rgba(255,255,255,0.05)}
+.pkg.gray .pkg-accent{background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent)}
+.pkg.gray .pkg-label{color:var(--text-mid)}
+.pkg.gray .feat-icon{background:rgba(255,255,255,0.07);color:var(--text-mid);border:1px solid rgba(255,255,255,0.16)}
+.pkg.gray .btn-pkg{border:1px solid rgba(255,255,255,0.18);box-shadow:inset 1px 1px 1px rgba(255,255,255,0.08),0 0 16px rgba(255,255,255,0.05),0 2px 16px rgba(0,0,0,0.35)}
+.pkg.gray .btn-pkg:hover{box-shadow:inset 1px 1px 1px rgba(255,255,255,0.1),0 0 28px rgba(255,255,255,0.1),0 6px 24px rgba(0,0,0,0.4)}
+.pkg.gray .pkg-wash{background:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,0.1) 0%,transparent 65%)}
+
 /* ── APP ── */
 .app-sec{position:relative;z-index:1;padding:72px 6%}
 .app-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:80px}
@@ -481,7 +490,7 @@ footer{
   position:absolute;border-radius:50%;
   filter:blur(80px);pointer-events:none;z-index:0;
 }
-.pkg-blob-red{width:420px;height:420px;background:rgba(255,68,85,0.13);top:10%;left:0%;animation:orbF 16s ease-in-out infinite}
+.pkg-blob-red{width:420px;height:420px;background:rgba(190,190,190,0.07);top:10%;left:0%;animation:orbF 16s ease-in-out infinite}
 .pkg-blob-blue{width:400px;height:400px;background:rgba(59,158,255,0.12);top:10%;right:0%;animation:orbF 18s ease-in-out infinite;animation-delay:-6s}
 .pkg-blob-mid{width:300px;height:300px;background:rgba(120,80,255,0.07);top:40%;left:40%;animation:orbF 22s ease-in-out infinite;animation-delay:-11s}
 .packages-inner{position:relative;z-index:1}
@@ -677,7 +686,7 @@ function googleTranslateElementInit() {
     </div>
     <div class="pkg-grid">
 
-      <div class="pkg red rev">
+      <div class="pkg gray rev">
         <div class="pkg-accent"></div>
         <div class="pkg-wash"></div>
         <div class="pkg-label"><span class="pkg-label-dot"></span>Mais Popular</div>
@@ -686,16 +695,17 @@ function googleTranslateElementInit() {
         <ul class="pkg-feats">
           <li><span class="feat-icon">✓</span>DASHBOARD DO SEU SISTEMA</li>
           <li><span class="feat-icon">✓</span>DIVERSAS OTIMIZAÇÕES</li>
-          <li><span class="feat-icon">✓</span>+100 ACELERAÇÕES</li>
+          <li><span class="feat-icon">✓</span>ACELERAÇÕES</li>
           <li><span class="feat-icon">✓</span>PAINEL OTIMIZADOR PROFUNDO</li>
           <li><span class="feat-icon">✓</span>MANUAL DE OTIMIZAÇÕES</li>
+          <li><span class="feat-icon">✓</span>DEBLOAT</li>
           <li><span class="feat-icon">✓</span>BIBLIOTECA PARA SEUS JOGOS</li>
+          <li><span class="feat-icon">✓</span>SISTEMA DE CONQUISTAS</li>
         </ul>
         <div class="price-block">
-          <div class="price-old">De R$24,99</div>
-          <div class="price-new">R$18,49</div>
+          <div class="price-free">Otimizador</div>
         </div>
-        <a href="https://pay.cakto.com.br/og52za8_1166330" class="btn-pkg" target="_blank"><span>Aproveitar</span></a>
+        <a href="https://github.com/pcdofraco/pcdofraco.site/releases/latest/download/setup.exe" class="btn-pkg" download><span>Download</span></a>
       </div>
 
       <div class="pkg blue rev" style="transition-delay:.1s">
@@ -986,7 +996,9 @@ document.querySelectorAll('.pkg').forEach(card => {
     if(wash){
       const px = ((e.clientX - r.left) / r.width  * 100).toFixed(1);
       const py = ((e.clientY - r.top)  / r.height * 100).toFixed(1);
-      if(card.classList.contains('red'))
+      if(card.classList.contains('gray'))
+        wash.style.background = `radial-gradient(ellipse at ${px}% ${py}%, rgba(255,255,255,0.12) 0%, transparent 65%)`;
+      else if(card.classList.contains('red'))
         wash.style.background = `radial-gradient(ellipse at ${px}% ${py}%, rgba(255,68,85,0.22) 0%, transparent 65%)`;
       else
         wash.style.background = `radial-gradient(ellipse at ${px}% ${py}%, rgba(59,158,255,0.2) 0%, transparent 65%)`;
