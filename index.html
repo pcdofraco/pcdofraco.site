@@ -564,10 +564,12 @@ footer{
   .app-inner{grid-template-columns:1fr}
   .pkg-grid{grid-template-columns:1fr}
   .stats-inner{grid-template-columns:1fr 1fr}
+  .stats-inner .scard:last-child{grid-column:span 2}
   .nav-links{display:none}
 }
 @media(max-width:500px){
   .stats-inner{grid-template-columns:1fr}
+  .stats-inner .scard:last-child{grid-column:span 1}
   .cta-box{padding:36px 22px}
   .app-feats{grid-template-columns:1fr}
   .pkg{padding:32px 24px}
@@ -631,17 +633,18 @@ function googleTranslateElementInit() {
 <!-- STATS -->
 <section class="stats">
   <div class="stats-inner">
-    <div class="scard rev">
-      <div class="snum">+<span class="blue">300</span>%</div>
-      <div class="slabel">Ganho médio de FPS</div>
+    <!-- ✏️ EDITE AQUI: data-count = número (use ponto), data-suffix = sufixo (k, mil...), data-decimals = casas decimais -->
+    <div class="scard rev" style="transition-delay:.2s">
+      <div class="snum"><span class="blue" data-count="33.9" data-decimals="1" data-suffix="k">33,9k</span></div>
+      <div class="slabel">Seguidores no TikTok</div>
     </div>
-    <div class="scard rev" style="transition-delay:.1s">
+    <div class="scard rev" style="transition-delay:.3s">
+      <div class="snum"><span class="blue" data-count="2.1" data-decimals="1" data-suffix="k">2,1k</span></div>
+      <div class="slabel">Membros no Discord</div>
+    </div>
+    <div class="scard rev" style="transition-delay:.4s">
       <div class="snum"><span class="blue">100</span>%</div>
       <div class="slabel">Serviço remoto seguro</div>
-    </div>
-    <div class="scard rev" style="transition-delay:.2s">
-      <div class="snum">R$<span class="blue">0</span></div>
-      <div class="slabel">Sem comprar peças novas</div>
     </div>
   </div>
 </section>
@@ -1030,8 +1033,12 @@ const countObs = new IntersectionObserver(entries => {
     const el   = entry.target;
     const blue = el.querySelector('.blue');
     if(!blue) return;
+    const hasData = blue.dataset.count !== undefined;
+    const dec = hasData ? parseInt(blue.dataset.decimals||'0') : 0;
+    const suf = hasData ? (blue.dataset.suffix||'') : '';
+    const fmt = v => hasData ? v.toFixed(dec).replace('.',',') + suf : Math.floor(v);
     const raw = blue.textContent.replace(/[^0-9]/g,'');
-    const target = parseInt(raw);
+    const target = hasData ? parseFloat(blue.dataset.count) : parseInt(raw);
     if(isNaN(target)) return;
     let start = 0;
     const dur = 1600;
@@ -1039,9 +1046,9 @@ const countObs = new IntersectionObserver(entries => {
     function tick(now){
       const p = Math.min((now - t0) / dur, 1);
       const ease = 1 - Math.pow(1 - p, 3);
-      blue.textContent = Math.floor(ease * target);
+      blue.textContent = fmt(ease * target);
       if(p < 1) requestAnimationFrame(tick);
-      else blue.textContent = target;
+      else blue.textContent = fmt(target);
     }
     requestAnimationFrame(tick);
     countObs.unobserve(el);
