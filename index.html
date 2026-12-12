@@ -447,6 +447,9 @@ footer{
 .foot-brand{display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:700;color:var(--text-mid);letter-spacing:0.08em;text-transform:uppercase}
 .foot-brand img{width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,0.08)}
 .foot-copy{font-size:0.7rem;color:var(--text-dim);font-weight:300}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap}
+.foot-links a{font-size:0.75rem;color:var(--text-mid);text-decoration:none;font-weight:500;transition:color .2s}
+.foot-links a:hover{color:#3b9eff}
 
 /* ── ANIMATIONS ── */
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
@@ -762,6 +765,10 @@ function googleTranslateElementInit() {
     <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
     PC DO FRACO
   </div>
+  <nav class="foot-links" aria-label="Documentos legais">
+    <a href="politica-de-privacidade.html">Política de Privacidade</a>
+    <a href="termos-de-servico.html">Termos de Serviço</a>
+  </nav>
   <div class="foot-copy">© 2026 PC do Fraco. Todos os direitos reservados.</div>
 </footer>
 
